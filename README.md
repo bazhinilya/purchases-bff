@@ -1,10 +1,19 @@
 # purchases-bff
 
+
 Backend For Frontend service for the purchase tracking system. Acts as a single API gateway for the React frontend, orchestrating gRPC microservices.
 
 ## Tech stack
 
-**Kotlin** · [Spring Boot](https://spring.io/projects/spring-boot) · [WebFlux](https://docs.spring.io/spring-framework/reference/web/webflux.html) · [Kotlin Coroutines](https://kotlinlang.org/docs/coroutines-overview.html) · [gRPC](https://grpc.io/) · [Keycloak](https://www.keycloak.org/) · [Resilience4j](https://github.com/resilience4j/resilience4j) · [OpenTelemetry](https://opentelemetry.io/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-purple.svg)](https://kotlinlang.org)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2.0-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+[![WebFlux](https://img.shields.io/badge/WebFlux-6.2.0-blue.svg)](https://docs.spring.io/spring-framework/reference/web/webflux.html)
+[![Kotlin Coroutines](https://img.shields.io/badge/Coroutines-1.10-blue.svg)](https://kotlinlang.org/docs/coroutines-overview.html)
+[![gRPC](https://img.shields.io/badge/gRPC-1.69.0-lightgrey.svg)](https://grpc.io/)
+[![Keycloak](https://img.shields.io/badge/Keycloak-26.0.7-87268e.svg)](https://www.keycloak.org/)
+[![Resilience4j](https://img.shields.io/badge/Resilience4j-2.3.0-lightgrey.svg)](https://github.com/resilience4j/resilience4j)
+[![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-1.47.0-7788a4.svg)](https://opentelemetry.io/)
 
 ## Purpose
 
