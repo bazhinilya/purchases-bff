@@ -1,0 +1,10 @@
+.git
+.gitignore
+build/
+.gradle
+.idea
+*.iml
+*.jar
+!app.jar
+.vscode
+.DS_Store

@@ -1,0 +1,83 @@
+version: '3.9'
+
+services:
+  # ============================================================
+  # Keycloak — OAuth2 / OIDC провайдер
+  # ============================================================
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: purchases-keycloak
+    ports:
+      - "8180:8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HTTP_PORT: 8080
+      KC_DB: dev-mem
+    command: start-dev
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - purchases-net
+
+  # ============================================================
+  # Purchase Service (stub) — заглушка gRPC-сервиса
+  # ============================================================
+  purchase-service:
+    build:
+      context: ./stub-purchase-service
+      dockerfile: Dockerfile
+    container_name: purchases-purchase-service
+    ports:
+      - "9090:9090"
+    environment:
+      GRPC_PORT: 9090
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:9090"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      - purchases-net
+
+  # ============================================================
+  # BFF — Backend For Frontend
+  # ============================================================
+  purchases-bff:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: purchases-bff
+    ports:
+      - "8080:8080"
+    environment:
+      SERVER_PORT: 8080
+      GRPC_PURCHASE_SERVICE_HOST: purchase-service
+      GRPC_PURCHASE_SERVICE_PORT: 9090
+      JWT_JWK_SET_URI: http://keycloak:8080/realms/purchases/protocol/openid-connect/certs
+      JAVA_OPTS: "-XX:+UseContainerMemory -XX:MaxRAMPercentage=75.0"
+    depends_on:
+      purchase-service:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - purchases-net
+
+networks:
+  purchases-net:
+    driver: bridge
